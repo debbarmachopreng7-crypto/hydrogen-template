@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart &mdash; Akri Bakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="section">
+    <div class="container">
+      <h1 class="section__title">Your Cart</h1>
+      <p class="section__subtitle">Pickup only &mdash; pay at store or advance payment</p>
+
+      <div class="checkout">
+        <div>
+          <div data-cart-items></div>
+        </div>
+
+        <aside class="summary" data-checkout-panel style="display:none">
+          <h3>Order Summary</h3>
+          <ul class="summary__lines" data-order-lines></ul>
+          <div class="summary__total"><span>Total</span><span data-order-total>&#8377;0</span></div>
+          <div class="summary__custom" data-order-custom style="display:none">
+            Includes a custom build &mdash; final price confirmed by our team after review.
+          </div>
+
+          <h3 style="margin-top:1.5rem">Checkout</h3>
+          <form data-checkout-form>
+            <div class="field"><label for="name">Name *</label><input id="name" required /></div>
+            <div class="field" style="margin-top:.6rem"><label for="phone">Phone Number *</label><input id="phone" required inputmode="tel" /></div>
+            <div class="field" style="margin-top:.6rem"><label for="email">Email (optional)</label><input id="email" type="email" /></div>
+            <div class="row-2" style="margin-top:.6rem">
+              <div class="field"><label for="pickupDate">Pickup Date *</label><input id="pickupDate" type="date" required /></div>
+              <div class="field"><label for="pickupTime">Pickup Time *</label><select id="pickupTime" required></select></div>
+            </div>
+            <div class="field" style="margin-top:.6rem"><label for="notes">Notes (optional)</label><textarea id="notes" placeholder="Anything we should know?"></textarea></div>
+            <p class="hint" style="margin:.6rem 0">No account, no login, no password needed.</p>
+            <button class="btn btn--primary btn--block" type="submit" style="margin-top:.5rem">Place Pickup Order</button>
+            <div data-form-errors style="color:var(--pink-deep);font-size:.85rem;margin-top:.6rem"></div>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+  <script type="module" src="/js/cart.js"></script>
+</body>
+</html>

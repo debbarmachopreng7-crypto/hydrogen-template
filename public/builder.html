@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your Cake &mdash; Akri Bakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="section">
+    <div class="container">
+      <h1 class="section__title">Build Your Cake</h1>
+      <p class="section__subtitle">Design it your way &mdash; the price updates instantly as you choose</p>
+
+      <div class="builder">
+        <div class="steps">
+          <!-- Step 1: Occasion -->
+          <div class="step">
+            <h3><span class="step__num">1</span> Occasion</h3>
+            <div class="options" data-occasions></div>
+          </div>
+
+          <!-- Step 2: Size -->
+          <div class="step">
+            <h3><span class="step__num">2</span> Cake Size</h3>
+            <div class="options" data-sizes></div>
+          </div>
+
+          <!-- Step 3: Flavor -->
+          <div class="step">
+            <h3><span class="step__num">3</span> Flavor</h3>
+            <div class="options" data-flavors></div>
+          </div>
+
+          <!-- Step 4: Frosting -->
+          <div class="step">
+            <h3><span class="step__num">4</span> Frosting</h3>
+            <div class="options" data-frostings></div>
+          </div>
+
+          <!-- Step 5: Decorations -->
+          <div class="step">
+            <h3><span class="step__num">5</span> Decorations</h3>
+            <div class="options" data-decorations></div>
+            <p class="hint">Select as many as you like. Choose "None" for a clean finish.</p>
+          </div>
+
+          <!-- Custom details (shown only for custom size/flavor) -->
+          <div class="step" data-custom-step style="display:none">
+            <h3><span class="step__num">&#9733;</span> Custom Request Details</h3>
+            <div class="field">
+              <label for="customDetails">Tell us what you'd like (size, flavor, theme, servings)</label>
+              <textarea id="customDetails" placeholder="e.g. 3-tier wedding cake, pista flavor, white & gold theme, ~40 servings"></textarea>
+            </div>
+            <p class="hint">Custom builds are priced after we review your request. We'll confirm the final price when you pick up or by phone.</p>
+          </div>
+
+          <!-- Step 6: Reference image -->
+          <div class="step">
+            <h3><span class="step__num">6</span> Upload Reference (optional)</h3>
+            <div class="field">
+              <label for="reference">Inspiration image (Pinterest, Instagram, a previous cake&hellip;)</label>
+              <input type="file" id="reference" accept="image/*" />
+            </div>
+            <img class="upload-preview" data-upload-preview style="display:none" alt="Reference preview" />
+          </div>
+
+          <!-- Step 7: Message -->
+          <div class="step">
+            <h3><span class="step__num">7</span> Cake Message (optional)</h3>
+            <div class="field">
+              <input type="text" id="message" maxlength="200" placeholder="e.g. Happy Birthday Imti" />
+            </div>
+          </div>
+
+          <!-- Step 8: Pickup -->
+          <div class="step">
+            <h3><span class="step__num">8</span> Pickup</h3>
+            <div class="row-2">
+              <div class="field">
+                <label for="pickupDate">Pickup Date</label>
+                <input type="date" id="pickupDate" />
+              </div>
+              <div class="field">
+                <label for="pickupTime">Pickup Time</label>
+                <select id="pickupTime"></select>
+              </div>
+            </div>
+            <p class="hint">Pickup at Akri Bakes, Zion Hospital Road, Purana Bazar, Dimapur. Store hours 9:00 AM &ndash; 7:00 PM.</p>
+          </div>
+        </div>
+
+        <!-- Live price summary -->
+        <aside class="summary">
+          <h3>Live Price</h3>
+          <ul class="summary__lines" data-summary-lines>
+            <li class="muted"><span>Select options to see price</span></li>
+          </ul>
+          <div class="summary__total"><span>Total</span><span data-summary-total>&#8377;0</span></div>
+          <div class="summary__custom" data-custom-note style="display:none">
+            Custom build &mdash; final price confirmed after review.
+          </div>
+          <div class="field" style="margin-top:1rem">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" min="1" value="1" />
+          </div>
+          <button class="btn btn--primary btn--block" data-add-cart style="margin-top:1rem">Add to Cart</button>
+          <a class="btn btn--ghost btn--block" href="/cart.html" style="margin-top:.6rem">View Cart</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+  <script type="module" src="/js/builder.js"></script>
+</body>
+</html>
