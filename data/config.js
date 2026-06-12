@@ -69,7 +69,7 @@ export const menu = flavors
   .filter((f) => !f.custom)
   .map((f) => ({
     id: f.id,
-    name: `${f.label} Cake`,
+    name: /cake$/i.test(f.label) ? f.label : `${f.label} Cake`,
     flavor: f.label,
     from: sizes[0].price + f.price,
     description: cakeDescription(f.id),
