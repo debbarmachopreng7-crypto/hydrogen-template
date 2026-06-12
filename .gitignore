@@ -1,12 +1,9 @@
-node_modules
-/.cache
-/build
-/dist
-/public/build
-/.mf
+node_modules/
+npm-debug.log*
+.DS_Store
 .env
-.env.*
-.shopify
 
-# Local Netlify folder
-.netlify
+# Runtime data (created on first run)
+data/orders.json
+public/uploads/*
+!public/uploads/.gitkeep

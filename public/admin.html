@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Dashboard \u2014 Akri Bakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="section">
+    <div class="container">
+      <!-- Login -->
+      <div class="login-box" data-login>
+        <h2>Staff Login</h2>
+        <p class="hint">Enter the staff passcode to view orders.</p>
+        <div class="field" style="margin-top:1rem">
+          <input type="password" id="passcode" placeholder="Passcode" />
+        </div>
+        <button class="btn btn--primary btn--block" data-login-btn style="margin-top:1rem">Log In</button>
+        <div data-login-error style="color:var(--pink-deep);font-size:.85rem;margin-top:.6rem"></div>
+      </div>
+
+      <!-- Dashboard -->
+      <div data-dashboard style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+          <h1 class="section__title" style="text-align:left;margin:0">Orders Dashboard</h1>
+          <div style="display:flex;gap:.5rem">
+            <button class="btn btn--ghost btn--sm" data-refresh>Refresh</button>
+            <button class="btn btn--outline btn--sm" data-logout>Log Out</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs" data-tabs style="margin-top:1.5rem"></div>
+        <div data-orders></div>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
